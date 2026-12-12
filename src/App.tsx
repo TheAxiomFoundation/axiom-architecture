@@ -194,6 +194,10 @@ export function App() {
   // The detail panel always tracks the clicked selection, not the transient
   // hover, so reading the panel content doesn't fight cursor movement.
   const selectedNode = selectedId ? catalog.get(selectedId) ?? null : null;
+  const selectedNeighbors = useMemo(
+    () => (selectedId ? neighborsOf(selectedId, layout.edges) : null),
+    [selectedId, layout.edges],
+  );
   const detailOpen = selectedNode !== null && !showDoc;
 
   return (
@@ -268,8 +272,8 @@ export function App() {
       {detailOpen && selectedNode && (
         <DetailPanel
           node={selectedNode}
-          incoming={neighbors?.incoming ?? []}
-          outgoing={neighbors?.outgoing ?? []}
+          incoming={selectedNeighbors?.incoming ?? []}
+          outgoing={selectedNeighbors?.outgoing ?? []}
           onSelectNode={setSelectedId}
           onClose={() => setSelectedId(null)}
         />

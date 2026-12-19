@@ -95,7 +95,7 @@ const GATES = [
 const RAIL_X0 = 560;
 const RAIL_X1 = 880;
 
-// the shelf: one cell = 10 rules → 332 ≈ 3,323
+// the shelf: illustrative grid of encoded rule cells
 const SHELF = { x: 72, y: 470, pitch: 6, rows: 4, cells: 332 };
 const SHELF_COLS = Math.ceil(SHELF.cells / SHELF.rows);
 const SHELF_FILL_W = SHELF_COLS * SHELF.pitch; // 498
@@ -224,7 +224,7 @@ function Wall() {
         );
       })}
       <text className="lw-caption" x={WALL.x} y="360">
-        <tspan className="lw-caption--strong">THE CORPUS — 1,742,391 provisions</tspan>
+        <tspan className="lw-caption--strong">THE CORPUS — ingested legal provisions</tspan>
         {"   ·   one cell ≈ 800   ·   nothing ever leaves"}
       </text>
       <g>
@@ -450,7 +450,7 @@ function Shelf() {
   return (
     <g>
       <text className="lw-caption" x={SHELF.x} y={SHELF.y - 8}>
-        <tspan className="lw-caption--strong">THE RULEBOOK — 3,323 rules</tspan>
+        <tspan className="lw-caption--strong">THE RULEBOOK — encoded rules</tspan>
         {"   ·   one cell = 10   ·   growing weekly →"}
       </text>
       <rect

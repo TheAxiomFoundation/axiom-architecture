@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { after, test } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -10,6 +12,7 @@ after(() => vite.close());
 const snapshot = await vite.ssrLoadModule("/src/components/registry-snapshot.ts");
 const { JourneyFilm } = await vite.ssrLoadModule("/src/components/JourneyFilm.tsx");
 const { CoreCheckpoint } = await vite.ssrLoadModule("/src/components/CoreCheckpoint.tsx");
+const { LaunchGraphic } = await vite.ssrLoadModule("/src/components/LaunchGraphic.tsx");
 
 test("film caption and accessible description follow the actual package snapshot", () => {
   const render = () => renderToStaticMarkup(createElement(JourneyFilm, { paused: true }));
@@ -20,6 +23,8 @@ test("film caption and accessible description follow the actual package snapshot
   assert.match(markup, /aria-label="[^"]*16 compiled programs, 3,826 package outputs/);
   assert.ok(markup.includes(`${snapshot.SNAPSHOT_DATE} registry snapshot`));
   assert.ok(!markup.includes("3,323"));
+  assert.ok(!markup.includes("1,742,391"));
+  assert.ok(!markup.includes("word for word"));
   assert.ok(!markup.includes("certified rules"));
   assert.ok(markup.includes("Package outputs can include shared rules more than once"));
 
@@ -48,4 +53,24 @@ test("core links describe development and point to the canonical docs and public
   assert.ok(markup.includes("Axiom Core is a development checkpoint."));
   assert.ok(markup.includes('href="https://axiom.org/docs/#core-execution"'));
   assert.ok(markup.includes('href="https://github.com/TheAxiomFoundation/axiom-core"'));
+});
+
+test("launch footer stamps the baked snapshot date and src carries no retired counts", () => {
+  const launchMarkup = renderToStaticMarkup(createElement(LaunchGraphic));
+  assert.ok(launchMarkup.includes(snapshot.SNAPSHOT_AS_OF));
+  assert.ok(launchMarkup.includes(snapshot.registrySummary()));
+
+  const srcDir = path.resolve(import.meta.dirname, "../src");
+  const walk = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const full = path.join(dir, entry.name);
+      return entry.isDirectory() ? walk(full) : /\.tsx?$/.test(entry.name) ? [full] : [];
+    });
+  const retired = [/1,742,391/, /3,323/, /1\.75M/, /1\.7M\+/, /word for word/i, /packages today/i];
+  for (const file of walk(srcDir)) {
+    const content = readFileSync(file, "utf8");
+    for (const pattern of retired) {
+      assert.doesNotMatch(content, pattern, `${path.relative(srcDir, file)} matched ${pattern}`);
+    }
+  }
 });

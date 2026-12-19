@@ -286,6 +286,13 @@ body::before {
   color: var(--color-ink-muted);
 }
 
+.scene-switcher__as-of {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--color-ink-muted);
+}
+
 .scene-switcher__edges li {
   display: flex;
   align-items: center;

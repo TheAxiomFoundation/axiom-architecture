@@ -54,10 +54,10 @@ const P = {
 
 const CAPTIONS = [
   { w: P.pub, name: "Laws are published", sub: "statutes · regulations · guidance — hundreds of official sites" },
-  { w: P.cap, name: "Captured & filed", sub: "cross-referenced, fingerprinted, stored in the corpus · 1.7M+ provisions" },
+  { w: P.cap, name: "Captured & filed", sub: "cross-referenced, fingerprinted, stored in the corpus" },
   { w: P.enc, name: "Encoded, section by section", sub: "every section becomes its own rulespec file" },
   { w: P.gates, name: "The four gates", sub: "run · checks · compare · review — failures are redrafted" },
-  { w: P.seal, name: "Sealed into the rulebook", sub: "3,000+ rules · signed & citable" },
+  { w: P.seal, name: "Sealed into the rulebook", sub: "encoded rules · versioned & citable" },
   { w: P.every, name: "Everywhere", sub: "web · API · AI agents" },
 ];
 

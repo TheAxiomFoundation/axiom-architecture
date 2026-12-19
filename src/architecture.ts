@@ -226,7 +226,7 @@ export const NODES: NodeSpec[] = [
     repo: "infrastructure",
     summary: "Source of truth for legal text",
     detail:
-      "One row per provision — ~1.75M and growing. Deterministic " +
+      "One row per ingested legal provision. Deterministic " +
       "UUID5(citation_path) ids make reloads idempotent. Everything else " +
       "in the corpus schema derives from this table.",
   },
@@ -399,7 +399,7 @@ export const NODES: NodeSpec[] = [
     detail:
       "Search, retrieve, explain, and execute rules behind API keys (Hono " +
       "on Vercel, OpenAPI-first). Calculation runs on a Modal-hosted engine " +
-      "build — 16 compiled runtime packages today. Ships TypeScript + " +
+      "build — 16 compiled runtime packages as of July 2026. Ships TypeScript + " +
       "Python SDKs.",
   },
   {

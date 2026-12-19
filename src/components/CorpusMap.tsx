@@ -691,7 +691,7 @@ export function CorpusMap({
       ctx.strokeStyle = `rgba(${INKC},0.4)`;
       ctx.lineWidth = 0.6;
       ctx.strokeRect(11, 11, W - 22, H - 22);
-      const sub = "REAL BORDERS · CHARTED: 1,742,391 PROVISIONS";
+      const sub = "REAL BORDERS · STRUCTURED LEGAL PROVISIONS";
       anyCtx.letterSpacing = "0.6px";
       ctx.font = "8.5px ui-monospace, monospace";
       const cart = { x: 22, y: H - 92, w: Math.max(248, ctx.measureText(sub).width + 28), h: 70 };

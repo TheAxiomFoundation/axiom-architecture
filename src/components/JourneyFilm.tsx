@@ -1,6 +1,6 @@
 // The Journey: one continuous shot, five scenes, one SMIL clock.
 //
-//   I    THE LAW, WHOLE     the wall of 1.7M provision-cells — vastness
+//   I    THE CORPUS         the wall of legal provision-cells — vastness
 //   II   ONE PROVISION      camera dives into a single cell: the statute
 //                           is segmented, each section encoded, and each
 //                           encoding walked through the four gates
@@ -44,7 +44,7 @@ const W = {
 // the sub is one verifiable fact about the system — never a note about
 // the film's own construction.
 const CAPTIONS = [
-  { w: W.s1, name: "The law, whole", sub: "1,742,391 provisions ingested — the whole law, word for word" },
+  { w: W.s1, name: "The corpus", sub: "statutes, regulations, and agency guidance ingested as structured provisions" },
   { w: W.s2, name: "One provision, encoded", sub: "split into sections — each checked four ways: run, checks, compare, review" },
   { w: [0.48, 0.583] as const, name: "The graph", sub: "every rule is a node — typed, cited, connected" },
   { w: [0.59, 0.648] as const, name: "One rule, many programs", sub: "state programs build on the federal core — shared rules, one graph" },
@@ -1277,7 +1277,7 @@ function Captions() {
           One provision, encoded
         </text>
         <text className="jw-sub" x="710" y="681" textAnchor="middle">
-          the whole law captured · segmented & encoded · graphed · compiled · everywhere
+          legal text ingested · segmented & encoded · graphed · compiled · served
         </text>
       </g>
     );
@@ -1366,7 +1366,7 @@ export function JourneyFilm({
         className="lsk"
         viewBox="0 0 1420 700"
         role="img"
-        aria-label={`One continuous shot, five scenes. First, the whole law: a wall of 1,742,391 provision-cells across seven jurisdictions, green — ingested, the whole law word for word; encoding comes later. The camera dives into one cell: the statute is segmented into sections, each section encoded into a RuleSpec — id, citation, typed inputs and output, and the formula allotment equals tfp minus 0.30 times net income, every value citing its source words, and each encoding walked through the four gates — run, checks, compare, review; one cites the wrong section, is caught by compare, redrafted, and passes. The validated rules then join the axiom graph as nodes — typed, cited, connected to the concepts they draw on; on the graph's output layer, two composed nodes declare their types and show illustrative output cards: snap/benefit, money per month, $478, and snap/eligible, boolean, yes. Then the camera backs out and the same cards keep coming: co-snap's own rules join around the hero graph — snap_maximum_allotment, the deductions, the eligibility tests, real names from its recorded outputs — then every compiled program in the registry snapshot arrives as its own group of identical cards under a real label, from us-sc-snap to us-oasdi-wage-tax. At full distance the encoded graph sits among the ghost cards of everything not yet encoded, stamped: the ${SNAPSHOT_DATE} registry snapshot, ${registrySummary()}. Package outputs can include shared rules more than once; this is not a unique-rule or certification count.`}
+        aria-label={`One continuous shot, five scenes. First, the corpus: a wall of structured legal provision-cells across multiple jurisdictions, green — ingested as structured legal text; encoding comes later. The camera dives into one cell: the statute is segmented into sections, each section encoded into a RuleSpec — id, citation, typed inputs and output, and the formula allotment equals tfp minus 0.30 times net income, every value citing its source words, and each encoding walked through the four gates — run, checks, compare, review; one cites the wrong section, is caught by compare, redrafted, and passes. The validated rules then join the axiom graph as nodes — typed, cited, connected to the concepts they draw on; on the graph's output layer, two composed nodes declare their types and show illustrative output cards (illustrative Colorado case, FY 2026 SNAP, July 2026): snap/benefit, money per month, $478, and snap/eligible, boolean, yes. Then the camera backs out and the same cards keep coming: co-snap's own rules join around the hero graph — snap_maximum_allotment, the deductions, the eligibility tests, real names from its recorded outputs — then every compiled program in the registry snapshot arrives as its own group of identical cards under a real label, from us-sc-snap to us-oasdi-wage-tax. At full distance the encoded graph sits among the ghost cards of everything not yet encoded, stamped: the ${SNAPSHOT_DATE} registry snapshot, ${registrySummary()}. Package outputs can include shared rules more than once; this is not a unique-rule or certification count.`}
       >
         <Defs />
         <g clipPath="url(#jw-stage)">

@@ -1,7 +1,7 @@
 import { JourneyDemo } from "./JourneyDemo";
 import { AxiomGlyph } from "./AxiomGlyph";
 import { CoreCheckpoint } from "./CoreCheckpoint";
-import { registrySummary, SNAPSHOT_DATE } from "./registry-snapshot";
+import { registrySummary, SNAPSHOT_AS_OF } from "./registry-snapshot";
 
 // The launch poster: the journey demo under the launch header. The
 // earlier flat-strip and sankey-chart views of this page are retired —
@@ -29,7 +29,7 @@ export function LaunchGraphic() {
 
         <footer className="launch__footline">
           <span>
-            {SNAPSHOT_DATE} registry snapshot · {registrySummary()}
+            {SNAPSHOT_AS_OF} · {registrySummary()}
           </span>
           <span className="launch__footbrand">
             <AxiomGlyph className="glyph-axiom" /> axiom.org

@@ -5,6 +5,8 @@
 // reads only this module.
 
 export const SNAPSHOT_DATE = "2026-07";
+export const SNAPSHOT_AS_OF =
+  "As of July 2026 (baked Jul 21, 2026, d36ceb0): Axiom runtime registry";
 
 // one cluster per compiled runtime package — count = output_count
 export type Cluster = {

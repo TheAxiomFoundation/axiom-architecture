@@ -60,10 +60,10 @@ const T = {
 
 const PHASES = [
   { at: 0.012, name: "The law, in sections", sub: "a statute is broken into provisions" },
-  { at: 0.13, name: "Filed in the corpus", sub: "fingerprinted · cross-referenced by other sources · 1.7M+ provisions" },
+  { at: 0.13, name: "Filed in the corpus", sub: "fingerprinted · cross-referenced by other sources · structured provisions" },
   { at: 0.315, name: "Encoded, node by node", sub: "statute · regulation · guidance — many sources, one rulespec" },
   { at: 0.505, name: "Validated, encoding by encoding", sub: "run · checks · compare · review — failures redrafted" },
-  { at: 0.775, name: "Composed & sealed", sub: "the rules assemble into a signed module — joining 3,323 others" },
+  { at: 0.775, name: "Composed & sealed", sub: "the rules assemble into a signed module in the graph" },
   { at: 0.87, name: "Used downstream", sub: "web · API · AI agents — the same rule, cited" },
 ];
 
@@ -597,7 +597,7 @@ function RulebookIndex() {
         );
       })}
       <text style={MONO(9.5)} x="1360" y={SHELF_Y} textAnchor="end">
-        {"3,323 rules · 59 programs · growing weekly"}
+        {"encoded rules · compiled programs"}
       </text>
     </g>
   );
@@ -740,7 +740,7 @@ export function PosterFrame() {
           ONE LAW, ENCODED END TO END
         </text>
         <TheLaw />
-        <ColumnHead x={C_X} w={C_W} label={"THE CORPUS — 1,742,391"} at={T.corpusHead} />
+        <ColumnHead x={C_X} w={C_W} label={"THE CORPUS — PROVISIONS"} at={T.corpusHead} />
         <ColumnHead x={R_X} w={240} label={"RULESPECS — ONE PER PROVISION"} at={T.enc[0].lead} />
         <ColumnHead x={M_X} w={M_W} label={"SNAP — MODULE"} at={T.mod.head} />
         <TheCorpus />

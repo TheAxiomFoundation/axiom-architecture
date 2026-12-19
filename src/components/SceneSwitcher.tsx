@@ -86,7 +86,9 @@ export function SceneSwitcher({
             <span>read</span>
           </li>
         </ul>
-
+        <p className="scene-switcher__as-of">
+          Descriptions as of Sep 29, 2026 (unless noted); point-in-time counts.
+        </p>
       </div>
     </nav>
   );

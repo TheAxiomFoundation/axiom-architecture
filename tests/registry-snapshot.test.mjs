@@ -66,8 +66,17 @@ test("launch footer stamps the baked snapshot date and src carries no retired co
       const full = path.join(dir, entry.name);
       return entry.isDirectory() ? walk(full) : /\.tsx?$/.test(entry.name) ? [full] : [];
     });
-  const retired = [/1,742,391/, /3,323/, /1\.75M/, /1\.7M\+/, /word for word/i, /packages today/i];
-  for (const file of walk(srcDir)) {
+  const retired = [
+    /\b1[_,]?742[_,]?391\b/,
+    /\b3[_,]?323\b/,
+    /1\.7\d?M\b/,
+    /\bthe whole law\b/i,
+    /word for word/i,
+    /\b59 programs\b/i,
+    /packages today/i,
+  ];
+  const rootHtml = path.resolve(import.meta.dirname, "../index.html");
+  for (const file of [...walk(srcDir), rootHtml]) {
     const content = readFileSync(file, "utf8");
     for (const pattern of retired) {
       assert.doesNotMatch(content, pattern, `${path.relative(srcDir, file)} matched ${pattern}`);

@@ -226,7 +226,7 @@ export const NODES: NodeSpec[] = [
     repo: "infrastructure",
     summary: "Source of truth for legal text",
     detail:
-      "One row per ingested legal provision (live counts on axiom.org/coverage). Deterministic " +
+      "One row per ingested legal provision. Deterministic " +
       "UUID5(citation_path) ids make reloads idempotent. Everything else " +
       "in the corpus schema derives from this table.",
   },

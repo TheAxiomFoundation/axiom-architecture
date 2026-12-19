@@ -69,6 +69,7 @@ test("launch footer stamps the baked snapshot date and src carries no retired co
   const retired = [
     /\b1[_,]?742[_,]?391\b/,
     /\b3[_,]?323\b/,
+    /\b3[_,]?000\+/,
     /1\.7\d?M\b/,
     /\bthe whole law\b/i,
     /word for word/i,
